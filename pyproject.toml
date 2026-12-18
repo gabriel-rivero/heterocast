@@ -1,0 +1,29 @@
+[project]
+name = "heterocast"
+version = "0.1.0"
+description = "One hub, many walled gardens: cast local audio and YouTube Music to a mixed Google Cast / Alexa / Android TV household."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "aiohttp>=3.9",
+    "pychromecast>=14.1",
+]
+
+[project.optional-dependencies]
+yt = ["yt-dlp>=2024.1.1"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+heterocast = "heterocast.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["heterocast"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
